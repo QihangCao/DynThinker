@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DynThinker unifies static 3D and dynamic 4D spatial reasoning in one vision–language model. Watch the teaser and find the paper, code, and model weights.">
+  <title>DynThinker · Unifying Static 3D and Dynamic 4D Spatial Reasoning</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f7f2;
+      --ink: #122331;
+      --muted: #4f5b61;
+      --rule: #cecfc7;
+      --spatial: #89502d;
+      --dynamic: #216075;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    main {
+      width: min(100% - 3rem, 70rem);
+      margin-inline: auto;
+      padding-block: clamp(2.25rem, 6vw, 5rem) clamp(2.5rem, 7vw, 5.5rem);
+    }
+
+    .intro { text-align: center; }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(3.15rem, 9vw, 7.5rem);
+      font-weight: 750;
+      letter-spacing: -.055em;
+      line-height: 1.04;
+    }
+
+    .subtitle {
+      max-width: 45rem;
+      margin: 1rem auto 0;
+      font-size: clamp(1.2rem, 2.6vw, 2rem);
+      letter-spacing: -.035em;
+      font-weight: 500;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+
+    .spatial { color: var(--spatial); }
+    .dynamic { color: var(--dynamic); }
+
+    .credits {
+      margin: clamp(1.5rem, 3.3vw, 2.5rem) auto 0;
+      max-width: 63rem;
+    }
+
+    .credit-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .authors {
+      max-width: 45rem;
+      margin-inline: auto;
+      column-gap: .95rem;
+      row-gap: .25rem;
+      font-weight: 560;
+    }
+
+    sup {
+      font-size: .68em;
+      font-weight: 700;
+      color: var(--dynamic);
+      margin-inline-start: .13em;
+    }
+
+    .affiliations {
+      margin-top: .65rem;
+      column-gap: 1rem;
+      row-gap: .3rem;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .notes {
+      margin: .3rem 0 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .55rem;
+      margin-top: 1.4rem;
+    }
+
+    nav a, .copy-citation {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      min-height: 2.75rem;
+      padding: .45rem 1rem;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 2rem;
+      background: #fffefa;
+      font-size: .9rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+
+    nav a:first-child {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: white;
+    }
+
+    nav a:hover, .copy-citation:hover { box-shadow: inset 0 0 0 1px currentColor; }
+    nav svg, .copy-citation svg {
+      width: 1.15rem;
+      height: 1.15rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    a:focus-visible, button:focus-visible, video:focus-visible, .gallery:focus-visible {
+      outline: 3px solid var(--dynamic);
+      outline-offset: 4px;
+    }
+
+    .teaser { margin-top: clamp(1.7rem, 4vw, 3.15rem); }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 0 0 1rem;
+      font-size: clamp(1.15rem, 2.25vw, 1.7rem);
+      font-weight: 650;
+      letter-spacing: -.035em;
+      line-height: 1.25;
+    }
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: var(--ink);
+      color: white;
+      border-radius: clamp(.5rem, 1.6vw, 1rem);
+      box-shadow: 0 14px 30px #17252d19;
+    }
+
+    video a { color: inherit; }
+    .method-summary {
+      max-width: 70ch;
+      margin: 1.1rem auto 0;
+      color: var(--muted);
+      font-size: clamp(.95rem, 1.5vw, 1.05rem);
+      line-height: 1.55;
+      text-align: center;
+      text-wrap: pretty;
+    }
+
+    .highlights, .visualizations { margin-top: clamp(2.5rem, 5vw, 4rem); }
+    .media-frame {
+      background: #fff;
+      border: 1px solid #dcddd5;
+      border-radius: clamp(.65rem, 1.5vw, 1rem);
+      box-shadow: 0 6px 20px #25313b09;
+    }
+    .chart-link {
+      display: block;
+      padding: clamp(.6rem, 1.5vw, 1.25rem);
+      cursor: zoom-in;
+    }
+    .chart-wide {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 2200 / 554;
+      object-fit: cover;
+      object-position: bottom;
+    }
+    .chart-mobile { display: none; }
+
+    .gallery-header {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      margin-bottom: 1rem;
+    }
+    .gallery-header h2 { flex: 1; margin: 0; }
+    .gallery-arrows { display: flex; gap: .4rem; }
+    .visualizations button {
+      font: inherit;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .gallery-arrows button {
+      display: grid;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      padding: 0;
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      background: #fffefa;
+    }
+    .gallery-arrows button:hover:enabled { border-color: var(--dynamic); color: var(--dynamic); }
+    .gallery-arrows button:disabled { opacity: .36; cursor: default; }
+    .gallery-arrows svg {
+      width: 1.1rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .gallery {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+    }
+    .gallery::-webkit-scrollbar { display: none; }
+    .gallery a {
+      display: block;
+      flex: 0 0 100%;
+      min-width: 0;
+      scroll-snap-align: start;
+      cursor: zoom-in;
+      user-select: none;
+    }
+    .gallery a:focus-visible { outline-offset: -4px; }
+    .gallery img { display: block; width: 100%; height: auto; }
+    .gallery.dragging { scroll-snap-type: none; }
+    .gallery.dragging, .gallery.dragging a { cursor: grabbing; }
+
+    .citation { margin-top: clamp(2.5rem, 5vw, 4rem); }
+    .citation-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .citation-header h2 { flex: 1; margin: 0; }
+    .copy-citation { font-family: inherit; cursor: pointer; }
+    .citation pre {
+      margin: 0;
+      padding: clamp(.85rem, 2vw, 1.5rem);
+      font: .85rem/1.65 ui-monospace, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 40rem) {
+      .chart-wide { display: none; }
+      .chart-mobile { display: grid; gap: .6rem; }
+      .chart-mobile svg { display: block; width: 100%; height: auto; }
+      .chart-mobile svg + svg { border-top: 1px solid #eeeee8; padding-top: .6rem; }
+    }
+
+    @media (max-width: 34rem) {
+      main { width: calc(100% - 2rem); }
+      .authors { font-size: .9rem; column-gap: .65rem; }
+      .affiliations { column-gap: .65rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <h1>DynThinker</h1>
+      <p class="subtitle">Unifying <span class="spatial">Static 3D</span> and <span class="dynamic">Dynamic 4D</span> Spatial Reasoning</p>
+      <div class="credits">
+        <ul class="credit-list authors" role="list" aria-label="Authors">
+          <li>Qihang Cao<sup>1,*</sup></li>
+          <li>Haoyuan Li<sup>2,*</sup></li>
+          <li>Zihan Guo<sup>2</sup></li>
+          <li>Sensen Gao<sup>1</sup></li>
+          <li>Zihui Gao<sup>1</sup></li>
+          <li>Huixin Zhang<sup>3</sup></li>
+          <li>Fan He<sup>3</sup></li>
+          <li>Jianhua Han<sup>3</sup></li>
+          <li>Hang Xu<sup>3</sup></li>
+          <li>Xiaodan Liang<sup>2,3,4</sup></li>
+          <li>Jia-Wang Bian<sup>1,†</sup></li>
+        </ul>
+        <ul class="credit-list affiliations" role="list" aria-label="Affiliations">
+          <li><sup>1</sup> Nanyang Technological University</li>
+          <li><sup>2</sup> Sun Yat-sen University</li>
+          <li><sup>3</sup> Yinwang Intelligent Technology Co. Ltd</li>
+          <li><sup>4</sup> MBZUAI</li>
+        </ul>
+        <p class="notes"><sup>*</sup> Equal contribution · <sup>†</sup> Corresponding author</p>
+      </div>
+      <nav aria-label="Project resources">
+        <a href="https://arxiv.org/abs/2610.20598">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h5"/></svg>Paper
+        </a>
+        <a href="https://github.com/QihangCao/DynThinker">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16"/></svg>Code
+        </a>
+        <a href="https://huggingface.co/lihy285/DynThinker" aria-label="Model weights">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4"/></svg>Weights
+        </a>
+      </nav>
+    </header>
+
+    <section class="teaser" aria-labelledby="teaser-heading">
+      <h2 id="teaser-heading">Teaser video</h2>
+      <video controls playsinline preload="none" width="1920" height="1080"
+             aria-labelledby="teaser-heading" poster="./assets/dynthinker-poster.jpg">
+        <source src="./assets/dynthinker.mp4" type="video/mp4">
+        <track kind="captions" label="English" srclang="en" src="./assets/dynthinker-en.vtt">
+        <a href="./assets/dynthinker.mp4">Download the teaser video</a>
+      </video>
+      <p class="method-summary">DynThinker fuses <span class="spatial">3D spatial</span> and <span class="dynamic">4D dynamic</span> features in a vision-language model and uses decoupled weight averaging to preserve both capabilities during training.</p>
+    </section>
+
+    <section class="highlights" aria-labelledby="highlights-heading">
+      <h2 id="highlights-heading">Highlights</h2>
+      <a class="chart-link media-frame" href="./assets/dynthinker-teaser.webp"
+         aria-label="Open the full teaser figure with benchmark radar plots and the static 3D versus dynamic 4D comparison">
+        <img class="chart-wide" src="./assets/dynthinker-teaser.webp" width="2200" height="554" loading="lazy"
+             alt="Two radar plots compare DynThinker with 3D, 4D and general models. A scatter plot compares static and dynamic reasoning.">
+        <span class="chart-mobile" aria-hidden="true">
+          <svg viewBox="18 471 678 519"><image href="./assets/dynthinker-teaser.webp" width="2200" height="1003"/></svg>
+          <svg viewBox="697 471 675 519"><image href="./assets/dynthinker-teaser.webp" width="2200" height="1003"/></svg>
+          <svg viewBox="1402 460 787 543"><image href="./assets/dynthinker-teaser.webp" width="2200" height="1003"/></svg>
+        </span>
+      </a>
+    </section>
+
+    <section class="visualizations" aria-labelledby="visualizations-heading">
+      <div class="gallery-header">
+        <h2 id="visualizations-heading">Visualizations</h2>
+        <div class="gallery-arrows">
+          <button type="button" id="previous" aria-label="Previous visualization" aria-controls="gallery" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4m5-5-5 5 5 5"/></svg>
+          </button>
+          <button type="button" id="next" aria-label="Next visualization" aria-controls="gallery">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="gallery media-frame" id="gallery" tabindex="0" role="group" aria-label="Visualization slides">
+        <a draggable="false" href="./assets/01-General-video.gif">
+          <img draggable="false" src="./assets/01-General-video.gif" width="1600" height="900" loading="lazy" decoding="async"
+               alt="General video: medicine ball throws, breakdancing, and parkour. DynThinker and baseline answers are shown for each clip.">
+        </a>
+        <a draggable="false" href="./assets/02-Egocentric-work.gif">
+          <img draggable="false" src="./assets/egocentric-preview.webp" width="1600" height="900" loading="lazy" decoding="async"
+               alt="Egocentric work: changing hands with a spatula, placing a test tube, and transplanting seedlings. DynThinker and baseline answers are shown for each clip.">
+        </a>
+        <a draggable="false" href="./assets/03-Robotics-and-driving.gif">
+          <img draggable="false" src="./assets/robotics-driving-preview.webp" width="1600" height="900" loading="lazy" decoding="async"
+               alt="Robotics and driving: a robotic arm, spinning robots, and a turning car. DynThinker and baseline answers are shown for each clip.">
+        </a>
+      </div>
+    </section>
+    <footer class="citation" id="citation">
+      <div class="citation-header">
+        <h2>Citation</h2>
+        <button type="button" class="copy-citation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+          <span role="status">Copy BibTeX</span>
+        </button>
+      </div>
+      <pre class="media-frame"><code id="bibtex">@misc{cao2026dynthinker,
+  title={DynThinker: Unifying Static 3D and Dynamic 4D Spatial Reasoning},
+  author={Qihang Cao and Haoyuan Li and Zihan Guo and Sensen Gao and Zihui Gao and Huixin Zhang and Fan He and Jianhua Han and Hang Xu and Xiaodan Liang and Jia-Wang Bian},
+  year={2026},
+  eprint={2610.20598},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2610.20598}
+}</code></pre>
+    </footer>
+  </main>
+  <script>
+    const gallery = document.querySelector('#gallery');
+    const slides = [...gallery.querySelectorAll('a')];
+    const previous = document.querySelector('#previous');
+    const next = document.querySelector('#next');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let active = 0;
+    let scrollTimer;
+
+    function markActive(index) {
+      active = index;
+      const image = slides[index].querySelector('img');
+      if (image.src !== slides[index].href) image.src = slides[index].href;
+      for (const [i, slide] of slides.entries()) {
+        slide.tabIndex = i === index ? 0 : -1;
+      }
+      previous.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+    }
+
+    function goTo(index) {
+      const destination = Math.max(0, Math.min(index, slides.length - 1));
+      markActive(destination);
+      const left = slides[destination].getBoundingClientRect().left - slides[0].getBoundingClientRect().left;
+      gallery.scrollTo({ left, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    }
+
+    previous.addEventListener('click', () => goTo(active - 1));
+    next.addEventListener('click', () => goTo(active + 1));
+    document.querySelector('.visualizations').addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const keys = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: slides.length - 1 };
+      if (!Object.hasOwn(keys, event.key)) return;
+      event.preventDefault();
+      goTo(keys[event.key]);
+      if (slides.includes(event.target)) slides[active].focus({ preventScroll: true });
+    });
+
+    function visibleIndex() {
+      const width = slides[0].getBoundingClientRect().width;
+      return Math.max(0, Math.min(Math.round(gallery.scrollLeft / width), slides.length - 1));
+    }
+    gallery.addEventListener('scroll', () => {
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => markActive(visibleIndex()), 90);
+    }, { passive: true });
+
+    // Touch and trackpad use native scrolling. Also allow dragging with a mouse.
+    let drag;
+    let ignoreClick = false;
+    gallery.addEventListener('pointerdown', (event) => {
+      ignoreClick = false;
+      if (event.pointerType !== 'mouse' || event.button !== 0) return;
+      drag = { x: event.clientX, left: gallery.scrollLeft, index: visibleIndex() };
+    });
+    window.addEventListener('pointermove', (event) => {
+      if (!drag || event.pointerType !== 'mouse') return;
+      const distance = drag.x - event.clientX;
+      if (!ignoreClick && Math.abs(distance) < 7) return;
+      if (!ignoreClick) {
+        gallery.classList.add('dragging');
+        gallery.setPointerCapture(event.pointerId);
+        ignoreClick = true;
+      }
+      gallery.scrollLeft = drag.left + distance;
+    });
+    function finishDrag(event) {
+      if (!drag || event.pointerType !== 'mouse') return;
+      const distance = drag.x - event.clientX;
+      const threshold = Math.min(90, gallery.clientWidth * .18);
+      const advance = event.type === 'pointerup' && Math.abs(distance) > threshold ? Math.sign(distance) : 0;
+      const destination = drag.index + advance;
+      drag = null;
+      if (ignoreClick) {
+        gallery.classList.remove('dragging');
+        goTo(destination);
+      }
+    }
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
+    gallery.addEventListener('click', (event) => {
+      if (ignoreClick && event.detail) event.preventDefault();
+    });
+    markActive(visibleIndex());
+
+    const copyCitation = document.querySelector('.copy-citation');
+    const copyLabel = copyCitation.querySelector('span');
+    const bibtex = document.querySelector('#bibtex');
+    let feedbackTimer;
+    copyCitation.addEventListener('click', async () => {
+      clearTimeout(feedbackTimer);
+      try {
+        await navigator.clipboard.writeText(bibtex.textContent);
+        copyLabel.textContent = 'Copied';
+        feedbackTimer = setTimeout(() => { copyLabel.textContent = 'Copy BibTeX'; }, 2000);
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(bibtex);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copyLabel.textContent = 'Copy selected text';
+      }
+    });
+  </script>
+</body>
+</html>

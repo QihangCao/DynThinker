@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="28" role="img" aria-label="Project Page">
+  <title>Project Page</title>
+  <rect width="124" height="28" rx="5" fill="#216075"/>
+  <g fill="none" stroke="white" stroke-width="1.4">
+    <circle cx="16" cy="14" r="7.5"/><ellipse cx="16" cy="14" rx="3.5" ry="7.5"/>
+    <path d="M8.5 14h15"/>
+  </g>
+  <text x="73" y="18.5" fill="white" font-family="Verdana,DejaVu Sans,sans-serif" font-size="12" text-anchor="middle">Project Page</text>
+</svg>

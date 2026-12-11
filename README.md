@@ -2,6 +2,7 @@
 <h3 align="center">Unifying Static 3D and Dynamic 4D Spatial Reasoning</h3>
 
 <p align="center">
+  <a href="https://qihangcao.github.io/DynThinker/"><img src="assets/badges/project-page.svg" height="28" alt="Project Page"></a>
   <a href="assets/DynThinker-preprint.pdf"><img src="assets/badges/paper.svg" height="28" alt="Paper: read the preprint PDF"></a>
   <a href="https://arxiv.org/abs/2610.20598"><img src="assets/badges/arxiv.svg" height="28" alt="arXiv: 2610.20598"></a>
   <a href="https://huggingface.co/lihy285/DynThinker/"><img src="assets/badges/models.svg" height="28" alt="Hugging Face models: available"></a>
