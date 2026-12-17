@@ -282,6 +282,8 @@
       .affiliations { column-gap: .65rem; }
     }
   </style>
+  <link rel="stylesheet" href="./assets/abstract-hover.css">
+  <script defer src="./assets/abstract-hover.js"></script>
 </head>
 <body>
   <main>
@@ -335,8 +337,8 @@
 
     <section class="abstract" id="abstract" aria-labelledby="abstract-heading">
       <h2 id="abstract-heading">Abstract</h2>
-      <p>General spatial intelligence requires both <span class="spatial">static 3D</span> and <span class="dynamic">dynamic 4D</span> reasoning. Yet post-training on 3D tasks can weaken dynamic understanding, while models specialized for 4D often struggle with static scenes. We find that the balance between these capabilities is especially sensitive to updates in late-layer MLPs.</p>
-      <p>To reduce this interference, <strong>DynThinker</strong> uses Decoupled Exponential Moving Average (D-EMA) to limit drift in sensitive pretrained parameters. Its Spatial-Dynamic Fusion (SDF) module selectively integrates spatial and temporal priors from a dynamic geometry encoder under semantic guidance. Across ten metrics on nine benchmarks, DynThinker achieves the highest average score of all models evaluated.</p>
+      <p><span data-scene="reasoning">General spatial intelligence requires both <span class="spatial">static 3D</span> and <span class="dynamic">dynamic 4D</span> reasoning.</span> <span data-scene="balance">Yet post-training on 3D tasks can weaken dynamic understanding, while models specialized for 4D often struggle with static scenes.</span> <span data-scene="layers">We find that the balance between these capabilities is especially sensitive to updates in late-layer MLPs.</span></p>
+      <p><span data-scene="averaging">To reduce this interference, <strong>DynThinker</strong> uses Decoupled Exponential Moving Average (D-EMA) to limit drift in sensitive pretrained parameters.</span> <span data-scene="fusion">Its Spatial-Dynamic Fusion (SDF) module selectively integrates spatial and temporal priors from a dynamic geometry encoder under semantic guidance.</span> <span data-scene="score">Across ten metrics on nine benchmarks, DynThinker achieves the highest average score of all models evaluated.</span></p>
     </section>
 
     <section class="highlights" aria-labelledby="highlights-heading">

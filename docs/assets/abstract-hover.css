@@ -1,0 +1,105 @@
+#abstract {
+  scroll-margin-top: min(28vh, 13rem);
+}
+#abstract [data-scene] {
+  cursor: pointer;
+  padding-block: 0.17em;
+  border-radius: 0.18em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.12s,
+    box-shadow 0.12s;
+}
+#abstract [data-scene].is-current {
+  background-color: #dcefea;
+  box-shadow:
+    0.09em 0 #dcefea,
+    -0.09em 0 #dcefea;
+}
+#abstract [data-scene]:focus-visible {
+  outline: 2px solid var(--dynamic);
+  outline-offset: 1px;
+}
+.abstract-bubble {
+  --edge: #c2d6d1;
+  --fill: #fcfefa;
+  position: fixed;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  width: min(14.75rem, 68vw, 46vh);
+  aspect-ratio: 1.28;
+  background: var(--fill);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 1.15rem;
+  box-shadow:
+    0 12px 32px #172f3c20,
+    0 3px 8px #172f3c0e;
+  isolation: isolate;
+  transform-origin: var(--tip) var(--base);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.93);
+  transition:
+    transform 0.14s ease-out,
+    opacity 0.12s,
+    visibility 0s 0.14s;
+}
+.abstract-bubble[data-side="above"] {
+  --base: 100%;
+}
+.abstract-bubble[data-side="below"] {
+  --base: 0%;
+}
+.abstract-bubble.is-open {
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+  transition:
+    transform 0.18s cubic-bezier(0.18, 0.8, 0.27, 1.2),
+    opacity 0.12s;
+}
+.abstract-bubble::after {
+  content: "";
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  left: calc(var(--tip) - 1px);
+  top: calc(100% + 0.5px);
+  background: var(--fill);
+  border-right: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge);
+  border-bottom-right-radius: 3px;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.abstract-bubble[data-side="below"]::after {
+  top: -0.5px;
+  transform: translate(-50%, -50%) rotate(225deg);
+}
+.abstract-bubble svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: radial-gradient(#68978c25 0.8px, transparent 1px) center / 15px
+    15px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .abstract-bubble,
+  .abstract-bubble.is-open,
+  #abstract [data-scene] {
+    transition: none;
+  }
+}
+@media print {
+  .abstract-bubble {
+    display: none;
+  }
+  #abstract [data-scene].is-current {
+    box-shadow: none;
+    background-color: transparent;
+  }
+}
