@@ -173,17 +173,15 @@
     }
 
     video a { color: inherit; }
-    .method-summary {
-      max-width: 70ch;
-      margin: 1.1rem auto 0;
-      color: var(--muted);
-      font-size: clamp(.95rem, 1.5vw, 1.05rem);
-      line-height: 1.55;
-      text-align: center;
+    .abstract p {
+      margin: 0;
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.65;
       text-wrap: pretty;
     }
+    .abstract p + p { margin-top: .8em; }
 
-    .highlights, .visualizations { margin-top: clamp(2.5rem, 5vw, 4rem); }
+    .abstract, .highlights, .visualizations { margin-top: clamp(2.5rem, 5vw, 4rem); }
     .media-frame {
       background: #fff;
       border: 1px solid #dcddd5;
@@ -333,7 +331,12 @@
         <track kind="captions" label="English" srclang="en" src="./assets/dynthinker-en.vtt">
         <a href="./assets/dynthinker.mp4">Download the teaser video</a>
       </video>
-      <p class="method-summary">DynThinker fuses <span class="spatial">3D spatial</span> and <span class="dynamic">4D dynamic</span> features in a vision-language model and uses decoupled weight averaging to preserve both capabilities during training.</p>
+    </section>
+
+    <section class="abstract" id="abstract" aria-labelledby="abstract-heading">
+      <h2 id="abstract-heading">Abstract</h2>
+      <p>General spatial intelligence requires both <span class="spatial">static 3D</span> and <span class="dynamic">dynamic 4D</span> reasoning. Yet post-training on 3D tasks can weaken dynamic understanding, while models specialized for 4D often struggle with static scenes. We find that the balance between these capabilities is especially sensitive to updates in late-layer MLPs.</p>
+      <p>To reduce this interference, <strong>DynThinker</strong> uses Decoupled Exponential Moving Average (D-EMA) to limit drift in sensitive pretrained parameters. Its Spatial-Dynamic Fusion (SDF) module selectively integrates spatial and temporal priors from a dynamic geometry encoder under semantic guidance. Across ten metrics on nine benchmarks, DynThinker achieves the highest average score of all models evaluated.</p>
     </section>
 
     <section class="highlights" aria-labelledby="highlights-heading">
